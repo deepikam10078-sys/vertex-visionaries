@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Social Network Analysis Using Adjacency Matrices - An interactive network analysis platform by Vertex Visionaries.">
+  <title>Social Network Analysis Using Adjacency Matrices | Vertex Visionaries</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">VV</span>
+      <span>VERTEX <b>VISIONARIES</b></span>
+    </a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#analyzer">Analyzer</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="nav-button" href="#analyzer">Launch Analyzer ↗</a>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-content">
+        <span class="eyebrow"><span class="live-dot"></span> INTERACTIVE NETWORK ANALYSIS PLATFORM</span>
+        <h1>Social Network Analysis <span>Using Adjacency Matrices</span></h1>
+        <p>Build, visualize and analyze social networks through an interactive adjacency matrix. Discover how individuals and connections form meaningful network structures.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#analyzer">Explore Network Analyzer ↗</a>
+          <a class="button secondary" href="#about">Learn More</a>
+        </div>
+        <div class="hero-note">
+          <span>01 / MATRIX EDITOR</span>
+          <span>02 / NETWORK GRAPH</span>
+          <span>03 / VISUAL ANALYTICS</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-label">NETWORK STRUCTURE / LIVE PREVIEW</div>
+        <svg class="hero-network" viewBox="0 0 440 340" role="img" aria-label="Illustration of a connected social network">
+          <g class="hero-lines">
+            <path d="M80 80 L210 55 L340 105 L290 245 L150 270 L80 80"/>
+            <path d="M80 80 L290 245 M210 55 L150 270 M210 55 L290 245 M340 105 L150 270"/>
+            <path d="M80 80 L340 105 M210 55 L340 105"/>
+          </g>
+          <g class="hero-nodes">
+            <circle cx="80" cy="80" r="13"/><circle cx="210" cy="55" r="17"/>
+            <circle cx="340" cy="105" r="13"/><circle cx="290" cy="245" r="17"/>
+            <circle cx="150" cy="270" r="13"/>
+          </g>
+          <g class="hero-node-labels">
+            <text x="80" y="53">A</text><text x="210" y="25">B</text>
+            <text x="340" y="78">C</text><text x="290" y="215">D</text>
+            <text x="150" y="300">E</text>
+          </g>
+        </svg>
+        <div class="visual-footer"><span>● NETWORK ACTIVE</span><span>UNDIRECTED GRAPH</span></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-heading">
+        <span class="eyebrow">01 / OVERVIEW</span>
+        <h2>Understanding the <span>Connections</span></h2>
+        <p>Social Network Analysis studies relationships between people, groups or other entities using mathematical and visual techniques.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="card-icon">▦</div>
+          <h3>Adjacency Matrix</h3>
+          <p>A matrix that represents connections between network nodes using rows and columns.</p>
+        </article>
+        <article class="info-card">
+          <div class="card-icon">◎</div>
+          <h3>Network Graph</h3>
+          <p>A visual representation where nodes represent entities and edges represent relationships.</p>
+        </article>
+        <article class="info-card">
+          <div class="card-icon">⌁</div>
+          <h3>Network Analysis</h3>
+          <p>Measures network structure through degree, density, connectivity and other properties.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section analyzer-section" id="analyzer">
+      <div class="section-heading">
+        <span class="eyebrow">02 / INTERACTIVE WORKSPACE</span>
+        <h2>Network <span>Analyzer</span></h2>
+        <p>Create your network, edit its adjacency matrix and explore the connections in real time.</p>
+      </div>
+
+      <div class="workspace-toolbar">
+        <div>
+          <span class="status-dot"></span>
+          <strong>Live Workspace</strong>
+          <small id="node-count-label">5 nodes</small>
+        </div>
+        <div class="toolbar-actions">
+          <button class="button secondary small" id="sample-btn">Load Sample</button>
+          <button class="button secondary small" id="add-node-btn">＋ Add Node</button>
+          <button class="button secondary small" id="remove-node-btn">− Remove Node</button>
+          <button class="button primary small" id="reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="panel graph-panel">
+          <div class="panel-heading">
+            <div><span class="eyebrow">LIVE VISUALIZATION</span><h3>Interactive Network Graph</h3></div>
+            <span class="mini-tag">UNDIRECTED</span>
+          </div>
+          <div class="graph-wrap">
+            <svg id="network-graph" viewBox="0 0 600 420" role="img" aria-label="Interactive network graph"></svg>
+          </div>
+          <div class="graph-legend">
+            <span><i class="legend-node"></i> Node</span>
+            <span><i class="legend-edge"></i> Connection</span>
+            <span id="selected-label">Selected: None</span>
+          </div>
+          <p class="hint">Select a node to highlight its direct connections.</p>
+        </article>
+
+        <article class="panel matrix-panel">
+          <div class="panel-heading">
+            <div><span class="eyebrow">DATA EDITOR</span><h3>Adjacency Matrix</h3></div>
+            <span class="mini-tag">0 / 1 MATRIX</span>
+          </div>
+          <p class="hint">Edit a cell to add or remove a connection. The matrix is kept symmetric.</p>
+          <div class="matrix-scroll">
+            <table id="matrix-table" aria-label="Editable adjacency matrix"></table>
+          </div>
+          <div class="matrix-footer">
+            <span id="matrix-validation">✓ Valid symmetric matrix</span>
+            <span>Diagonal values remain 0</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="stats-grid" id="stats">
+        <article class="stat-card"><span>Total Nodes</span><strong id="stat-nodes">5</strong><small>Entities in network</small></article>
+        <article class="stat-card"><span>Total Edges</span><strong id="stat-edges">5</strong><small>Unique connections</small></article>
+        <article class="stat-card"><span>Network Density</span><strong id="stat-density">0%</strong><small>Connection proportion</small></article>
+        <article class="stat-card"><span>Average Degree</span><strong id="stat-degree">2.00</strong><small>Connections per node</small></article>
+        <article class="stat-card"><span>Components</span><strong id="stat-components">1</strong><small>Connected groups</small></article>
+        <article class="stat-card"><span>Isolated Nodes</span><strong id="stat-isolated">0</strong><small>Nodes without edges</small></article>
+      </div>
+    </section>
+
+    <section class="section analytics-section" id="analytics">
+      <div class="section-heading">
+        <span class="eyebrow">03 / DATA INSIGHTS</span>
+        <h2>Visual <span>Analytics</span></h2>
+        <p>Understand the structure of your network through automatically updated visual summaries.</p>
+      </div>
+      <div class="analytics-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><span class="eyebrow">NODE ANALYSIS</span><h3>Degree Distribution</h3></div></div>
+          <div id="degree-chart" class="degree-chart"></div>
+          <p class="hint">Degree indicates the number of direct connections for each node.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><span class="eyebrow">NETWORK SUMMARY</span><h3>Analysis Insights</h3></div></div>
+          <div id="insights-list" class="insights-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section applications-section">
+      <div class="section-heading">
+        <span class="eyebrow">04 / REAL-WORLD USE</span>
+        <h2>Practical <span>Applications</span></h2>
+      </div>
+      <div class="application-grid">
+        <div class="application-card"><span>01</span><h3>Social Media</h3><p>Study friendships, followers and online communities.</p></div>
+        <div class="application-card"><span>02</span><h3>Communication</h3><p>Understand information flow between individuals.</p></div>
+        <div class="application-card"><span>03</span><h3>Education</h3><p>Analyze student groups and collaboration networks.</p></div>
+        <div class="application-card"><span>04</span><h3>Organizations</h3><p>Explore teamwork and professional relationships.</p></div>
+      </div>
+    </section>
+
+    <section class="section export-section">
+      <div class="export-content">
+        <div><span class="eyebrow">05 / EXPORT & REPORTS</span><h2>Take Your Network <span>Further</span></h2>
+          <p>Download your network data or create a printable analysis report.</p>
+        </div>
+        <div class="export-actions">
+          <button class="button secondary" id="csv-btn">↓ Export CSV</button>
+          <button class="button secondary" id="json-btn">↓ Export JSON</button>
+          <button class="button primary" id="report-btn">Print Report ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team">
+      <div class="section-heading">
+        <span class="eyebrow">06 / OUR TEAM</span>
+        <h2>Meet <span>Vertex Visionaries</span></h2>
+        <p>Collaborating to explore the structure and science of social networks.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-member"><span>01</span><h3>DHARSUNI CS</h3></div>
+        <div class="team-member"><span>02</span><h3>DAYAPREETHISH P</h3></div>
+        <div class="team-member"><span>03</span><h3>DEEPIKA M</h3></div>
+        <div class="team-member"><span>04</span><h3>SRITHARAN M</h3></div>
+        <div class="team-member"><span>05</span><h3>DEVIKA M</h3></div>
+      </div>
+    </section>
+
+    <section class="conclusion">
+      <span class="eyebrow">THE POWER OF CONNECTIONS</span>
+      <h2>Every network has a structure.<br><span>Every matrix reveals a connection.</span></h2>
+      <a class="button primary" href="#analyzer">Analyze Your Network ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-mark">VV</span><span>VERTEX <b>VISIONARIES</b></span></a>
+    <p>Social Network Analysis Using Adjacency Matrices</p>
+    <span>© 2026 Vertex Visionaries. Academic Project.</span>
+  </footer>
+</body>
+</html>
